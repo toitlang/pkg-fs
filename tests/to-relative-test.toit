@@ -15,6 +15,9 @@ test-posix:
   expect-equals "../../b" (fs.to-relative "a/b" --base="a/c/d")
   expect-equals "../../b" (fs.to-relative "/a/b" --base="/a/c/d")
   expect-equals "../c/d" (fs.to-relative "/a/c/d" --base="/a/b" )
+  expect-equals "." (fs.to-relative "/a/b" --base="/a/b")
+  expect-equals "." (fs.to-relative "a/../b" --base="b/")
+  expect-equals "." (fs.to-relative "/" --base="/")
 
 test-windows:
   expect-equals ".." (fs.to-relative "a" --base="a/b")
@@ -24,6 +27,8 @@ test-windows:
   expect-equals "c:\\a\\b" (fs.to-relative "c:\\a\\b" --base="h:\\a\\c\\d")
   expect-equals "..\\..\\b" (fs.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a\\b")
   expect-equals "\\\\host\\share1\\b" (fs.to-relative "\\\\host\\share1\\b" --base="\\\\host\\share2\\a\\b")
+  expect-equals "." (fs.to-relative "c:\\a\\b" --base="c:\\a\\b")
+  expect-equals "." (fs.to-relative "c:\\" --base="c:\\")
   // The case of the drive letter doesn't matter.
   expect-equals "..\\b" (fs.to-relative "C:\\a\\b" --base="c:\\a\\c")
 
@@ -32,10 +37,14 @@ test-all-platforms:
   expect-equals "../../b" (posix.to-relative "/a/b" --base="/a/c/d")
   expect-equals "b/c" (posix.to-relative "/a/b/c" --base="/a")
   expect-equals "../c:\\d" (posix.to-relative "/a/c:\\d" --base="/a/b")
+  expect-equals "." (posix.to-relative "/a/b" --base="/a/b")
 
   expect-equals "..\\..\\b" (windows.to-relative "c:\\a\\b" --base="c:\\a\\c\\d")
   expect-equals "c:\\a\\b" (windows.to-relative "c:/a/b" --base="h:/a")
   expect-equals "..\\b" (windows.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a")
+  expect-equals "..\\b" (windows.to-relative "C:\\a\\b" --base="c:\\a\\c")
+  expect-equals "." (windows.to-relative "C:\\a\\b" --base="c:\\a\\b")
+  expect-equals "." (windows.to-relative "c:\\" --base="C:\\")
 
 main:
   test-all-platforms

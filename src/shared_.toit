@@ -146,4 +146,7 @@ to-relative_ -> string
   relativ-elements := List (split-base.size - idx) ".."
   relativ-elements.add-all split-path[idx..]
 
+  // The $join function returns the empty string if there are no elements, which
+  // isn't a valid path.
+  if relativ-elements.is-empty: return "."
   return join.call relativ-elements
