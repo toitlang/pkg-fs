@@ -14,6 +14,9 @@ test-posix:
   expect-equals "../../b" (fs.to-relative "a/b" --base="a/c/d")
   expect-equals "../../b" (fs.to-relative "/a/b" --base="/a/c/d")
   expect-equals "../c/d" (fs.to-relative "/a/c/d" --base="/a/b" )
+  expect-equals "." (fs.to-relative "/a/b" --base="/a/b")
+  expect-equals "." (fs.to-relative "a/../b" --base="b/")
+  expect-equals "." (fs.to-relative "/" --base="/")
 
 test-windows:
   expect-equals ".." (fs.to-relative "a" --base="a/b")
@@ -23,6 +26,8 @@ test-windows:
   expect-equals "c:\\a\\b" (fs.to-relative "c:\\a\\b" --base="h:\\a\\c\\d")
   expect-equals "..\\..\\b" (fs.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a\\b")
   expect-equals "\\\\host\\share1\\b" (fs.to-relative "\\\\host\\share1\\b" --base="\\\\host\\share2\\a\\b")
+  expect-equals "." (fs.to-relative "c:\\a\\b" --base="c:\\a\\b")
+  expect-equals "." (fs.to-relative "c:\\" --base="c:\\")
 
 main:
   if system.platform == system.PLATFORM-WINDOWS:
