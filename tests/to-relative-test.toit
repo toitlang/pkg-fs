@@ -23,6 +23,8 @@ test-windows:
   expect-equals "c:\\a\\b" (fs.to-relative "c:\\a\\b" --base="h:\\a\\c\\d")
   expect-equals "..\\..\\b" (fs.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a\\b")
   expect-equals "\\\\host\\share1\\b" (fs.to-relative "\\\\host\\share1\\b" --base="\\\\host\\share2\\a\\b")
+  // The case of the drive letter doesn't matter.
+  expect-equals "..\\b" (fs.to-relative "C:\\a\\b" --base="c:\\a\\c")
 
 main:
   if system.platform == system.PLATFORM-WINDOWS:

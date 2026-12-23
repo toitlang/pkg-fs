@@ -123,10 +123,12 @@ to-relative_ path/string --base/string --handle-different-root/bool=false -> str
   split-path := split absolute-path
   split-base := split absolute-base
 
-  if handle-different-root and not split-path.is-empty and not split-base.is-empty:
-    if split-base[0] != split-path[0]: return absolute-path
-
   idx := 0
+  if handle-different-root and not split-path.is-empty and not split-base.is-empty:
+    // The case of drive letters and network shares doesn't matter.
+    if split-base[0].to-ascii-lower != split-path[0].to-ascii-lower: return absolute-path
+    idx = 1
+
   while idx < split-path.size and idx < split-base.size and split-path[idx] == split-base[idx]:
     idx++
 

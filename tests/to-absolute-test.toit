@@ -31,6 +31,8 @@ test-windows:
     expect-equals "$volume\\a\\b" (fs.to-absolute "/a/b")
     expect-equals "X:\\a\\b" (fs.to-absolute "X:a/b")
     expect-equals "$directory.cwd\\a" (fs.to-absolute "$(volume)a")
+    expect-equals "$directory.cwd\\a" (fs.to-absolute "$(volume.to-ascii-lower)a")
+    expect-equals "$directory.cwd\\a" (fs.to-absolute "$(volume.to-ascii-upper)a")
   else:
     expect-equals directory.cwd (fs.to-absolute "/")
     expect-equals directory.cwd (fs.to-absolute "\\")

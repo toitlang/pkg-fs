@@ -89,8 +89,9 @@ to-absolute path/string -> string:
 
   if is-rooted path:
     if is-drive-relative_ path:
-      if (is-drive-absolute_ directory.cwd) and directory.cwd[0..2] == path[0..2]:
-        return join [directory.cwd, path[(volume-name-size_ path)..]]
+      cwd := directory.cwd
+      if (is-drive-absolute_ cwd) and cwd[0..2].to-ascii-lower == path[0..2].to-ascii-lower:
+        return join [cwd, path[(volume-name-size_ path)..]]
       else:
         split-path := split path
         split-path[0] = "$split-path[0]$SEPARATOR"
