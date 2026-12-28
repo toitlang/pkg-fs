@@ -94,8 +94,13 @@ LIST-SEPARATOR ::= is-windows_ ? windows.LIST-SEPARATOR : posix.LIST-SEPARATOR
 /** The $LIST-SEPARATOR as character (integer). */
 LIST-SEPARATOR-CHAR ::= is-windows_ ? windows.LIST-SEPARATOR-CHAR : posix.LIST-SEPARATOR-CHAR
 
-/** Whether the given character $c is a valid separator. */
-is-separator c/int -> bool:
+/**
+Whether the given character $c is a valid separator.
+
+Returns false if $c is null, which is what indexing a string returns inside of a
+  multi-byte character.
+*/
+is-separator c/int? -> bool:
   return is-windows_ ? windows.is-separator c : posix.is-separator c
 
 /**

@@ -28,6 +28,9 @@ WINDOWS-TESTS ::= {
   "//host/share/foo": "foo",
   "c:/": "",
   "foo/..": "..",
+  "c:/Users/Jörg": "Jörg",
+  "c:/Users/Jörg/file.txt": "file.txt",
+  "//höst/sharé/føø": "føø",
 }
 
 main:

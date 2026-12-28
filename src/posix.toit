@@ -23,8 +23,13 @@ LIST-SEPARATOR ::= ":"
 /** The $LIST-SEPARATOR as character (integer). */
 LIST-SEPARATOR-CHAR ::= ':'
 
-/** Whether the given character $c is a valid separator. */
-is-separator c/int -> bool:
+/**
+Whether the given character $c is a valid separator.
+
+Returns false if $c is null, which is what indexing a string returns inside of a
+  multi-byte character.
+*/
+is-separator c/int? -> bool:
   return c == '/'
 
 /**
