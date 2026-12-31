@@ -4,6 +4,7 @@
 
 import expect show *
 import fs
+import fs.posix
 import fs.windows
 import system
 import host.directory
@@ -24,7 +25,18 @@ test-windows:
   expect-equals "..\\..\\b" (fs.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a\\b")
   expect-equals "\\\\host\\share1\\b" (fs.to-relative "\\\\host\\share1\\b" --base="\\\\host\\share2\\a\\b")
 
+// The libraries for the platforms can be used on every platform.
+test-all-platforms:
+  expect-equals "../../b" (posix.to-relative "/a/b" --base="/a/c/d")
+  expect-equals "b/c" (posix.to-relative "/a/b/c" --base="/a")
+  expect-equals "../c:\\d" (posix.to-relative "/a/c:\\d" --base="/a/b")
+
+  expect-equals "..\\..\\b" (windows.to-relative "c:\\a\\b" --base="c:\\a\\c\\d")
+  expect-equals "c:\\a\\b" (windows.to-relative "c:/a/b" --base="h:/a")
+  expect-equals "..\\b" (windows.to-relative "\\\\host\\share\\b" --base="\\\\host\\share\\a")
+
 main:
+  test-all-platforms
   if system.platform == system.PLATFORM-WINDOWS:
     test-windows
   else:

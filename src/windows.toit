@@ -117,7 +117,7 @@ The result is cleaned by $clean before being returned.
 Deprecated. Use $(to-relative path --base) instead.
 */
 to-relative path/string base/string -> string:
-  return to-relative_ path --base=base --handle-different-root
+  return to-relative path --base=base
 
 /**
 Computes the relative path of $path with respect to $base.
@@ -127,7 +127,12 @@ Returns the absolute path of $path, if $path is not accessible relative to $base
 The result is cleaned by $clean before being returned.
 */
 to-relative path/string --base/string -> string:
-  return to-relative_ path --base=base --handle-different-root
+  return to-relative_ path
+      --base=base
+      --handle-different-root
+      --to-absolute=: to-absolute it
+      --split=: split it
+      --join=: join it
 
 /**
 Returns whether the given $path starts with the given $prefix.

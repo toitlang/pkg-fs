@@ -2,7 +2,9 @@
 // Use of this source code is governed by a Zero-Clause BSD license that can
 // be found in the tests/TESTS_LICENSE file.
 
-import .fs
+// Only for the documentation. The functions in this file are also called for
+// the library of the other platform, so they must not use the ones of 'fs'.
+import .fs show clean from-slash
 
 /**
 Cleans the path.
@@ -115,13 +117,22 @@ Convert the $path to a relative path in relation to $base.
 If it is not possible to be relative, return the absolute path of $path.
 
 The result is cleaned by $clean before being returned.
-*/
-to-relative_ path/string --base/string --handle-different-root/bool=false -> string:
-  absolute-path := to-absolute path
-  absolute-base := to-absolute base
 
-  split-path := split absolute-path
-  split-base := split absolute-base
+The blocks must be the functions of the library that is used, which isn't
+  necessarily the one of the current platform.
+*/
+to-relative_ -> string
+    path/string
+    --base/string
+    --handle-different-root/bool=false
+    [--to-absolute]
+    [--split]
+    [--join]:
+  absolute-path := to-absolute.call path
+  absolute-base := to-absolute.call base
+
+  split-path := split.call absolute-path
+  split-base := split.call absolute-base
 
   if handle-different-root and not split-path.is-empty and not split-base.is-empty:
     if split-base[0] != split-path[0]: return absolute-path
@@ -133,4 +144,4 @@ to-relative_ path/string --base/string --handle-different-root/bool=false -> str
   relativ-elements := List (split-base.size - idx) ".."
   relativ-elements.add-all split-path[idx..]
 
-  return join relativ-elements
+  return join.call relativ-elements
